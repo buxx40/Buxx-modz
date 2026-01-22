@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Buxx Modz - VIP Access</title>
+    <style>
+        :root {
+            --primary: #d500f9;
+            --accent: #ffd700; /* Gold for luxury */
+            --glass-bg: rgba(15, 0, 25, 0.7);
+            --glass-border: rgba(213, 0, 249, 0.3);
+            --neon-glow: 0 0 25px rgba(213, 0, 249, 0.5);
+            --text-glow: 0 0 10px rgba(255, 215, 0, 0.5);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #05000a;
+            background-image: 
+                radial-gradient(circle at 20% 20%, #4a0072 0%, transparent 40%),
+                radial-gradient(circle at 80% 80%, #7c00b8 0%, transparent 40%);
+            height: 100vh;
+            overflow: hidden;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            perspective: 1200px;
+        }
+
+        /* --- SPLASH SCREEN --- */
+        #splash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #000;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            transition: opacity 0.8s ease;
+        }
+
+        .splash-text {
+            font-size: 1.8rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, var(--primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: pulse 2s infinite;
+        }
+
+        /* --- MAIN CARD --- */
+        .card-container {
+            width: 90%;
+            max-width: 420px;
+            transform-style: preserve-3d;
+            opacity: 0;
+            transform: scale(0.8) translateY(50px);
+            transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .glass-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 0 30px rgba(213, 0, 249, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.03), transparent);
+            transform: rotate(45deg);
+            pointer-events: none;
+        }
+
+        /* --- LOGO --- */
+        .logo-wrapper {
+            width: 130px;
+            height: 130px;
+            margin: 0 auto 15px;
+            position: relative;
+            border-radius: 50%;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--primary), #4a0072);
+            box-shadow: var(--neon-glow);
+        }
+
+        .logo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            display: block;
+            border: 2px solid #000;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            color: #fff;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 215, 0, 0.1);
+            color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        /* --- CREDENTIAL BOXES --- */
+        .cred-box {
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: all 0.3s;
+        }
+
+        .cred-label {
+            font-size: 0.7rem;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 2px;
+            text-align: left;
+        }
+
+        .cred-value {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            color: #fff;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-shadow: 0 0 5px rgba(255,255,255,0.3);
+            width: 100%;
+            text-align: left;
+        }
+
+        .copy-btn {
+            background: rgba(213, 0, 249, 0.1);
+            border: 1px solid rgba(213, 0, 249, 0.3);
+            color: var(--primary);
+            padding: 8px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary);
+            color: #fff;
+        }
+
+        .copy-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: currentColor;
+        }
+
+        /* --- ACTION BUTTON --- */
+        .generate-btn {
+            margin-top: 15px;
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(90deg, #aa00ff, #d500f9);
+            color: white;
+            border: none;
+            border-radius: 15px;
+            font-size: 1rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(170, 0, 255, 0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .generate-btn:active { transform: scale(0.97); }
+
+        .generate-btn.active {
+            background: linear-gradient(90deg, #00c853, #64dd17);
+            box-shadow: 0 5px 20px rgba(0, 200, 83, 0.4);
+        }
+
+        /* --- NOTIFICATION --- */
+        #toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(255, 255, 255, 0.95);
+            color: #000;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; text-shadow: var(--neon-glow); }
+            50% { opacity: 0.6; text-shadow: none; }
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            pointer-events: none;
+            animation: floatUp 10s infinite linear;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            50% { opacity: 0.5; }
+            100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+        }
+
+        /* Revealed State */
+        .revealed {
+            color: var(--accent) !important;
+            text-shadow: var(--text-glow) !important;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="splash" onclick="enterSite()">
+        <div class="splash-text">Click to Access</div>
+    </div>
+
+    <div id="toast">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="#00c853"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+        Copied to Clipboard
+    </div>
+
+    <div class="card-container" id="mainCard">
+        <div class="glass-card">
+            
+            <div class="logo-wrapper">
+                <img src="1000112695.jpg" alt="Logo">
+            </div>
+
+            <h1>Buxx Modz</h1>
+            <div class="badge">VIP ACCESS PANEL</div>
+
+            <div style="text-align:left; margin-bottom:5px; padding-left:5px;">
+                <span class="cred-label">Username</span>
+            </div>
+            <div class="cred-box">
+                <span id="user-display" class="cred-value">******</span>
+                <button class="copy-btn" onclick="copyText('user-display')">
+                    <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                </button>
+            </div>
+
+            <div style="text-align:left; margin-bottom:5px; padding-left:5px;">
+                <span class="cred-label">Password</span>
+            </div>
+            <div class="cred-box">
+                <span id="pass-display" class="cred-value">******</span>
+                <button class="copy-btn" onclick="copyText('pass-display')">
+                    <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                </button>
+            </div>
+
+            <button id="gen-btn" class="generate-btn" onclick="generateKeys()">
+                GET LOGIN KEY
+            </button>
+
+            <div style="margin-top: 20px; font-size: 0.8rem; opacity: 0.6;">
+                Don't have the APK? <a href="https://www.mediafire.com/file/5q9kp9gyj4a6pt7/BUXX_VIP_INJECTOR.apk/file" style="color:#d500f9; text-decoration:none; font-weight:bold;">Download Here</a>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // --- CONFIGURATION: CHANGE YOUR USER/PASS HERE ---
+        const finalUser = "King4881677";
+        const finalPass = "5939576";
+
+        // --- 1. ENTER SITE ANIMATION ---
+        function enterSite() {
+            const splash = document.getElementById('splash');
+            const card = document.getElementById('mainCard');
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.style.display = 'none';
+                card.style.opacity = '1';
+                card.style.transform = 'scale(1) translateY(0)';
+            }, 600);
+        }
+
+        // --- 2. 3D TILT EFFECT ---
+        const card = document.querySelector('.card-container');
+        document.addEventListener('mousemove', (e) => {
+            if(window.innerWidth > 768) {
+                let xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+                let yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+                card.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            }
+        });
+
+        // --- 3. KEY GENERATION "HACKER" EFFECT ---
+        function generateKeys() {
+            const btn = document.getElementById('gen-btn');
+            const userDisp = document.getElementById('user-display');
+            const passDisp = document.getElementById('pass-display');
+
+            if(btn.innerText === "KEYS GENERATED") return; // Prevent double click
+
+            btn.innerText = "CONNECTING SERVER...";
+            btn.style.opacity = "0.8";
+
+            // Scramble Effect function
+            let iterations = 0;
+            const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+            
+            const interval = setInterval(() => {
+                // Random text in boxes
+                userDisp.innerText = userDisp.innerText.split("").map(() => letters[Math.floor(Math.random() * 26)]).join("");
+                passDisp.innerText = passDisp.innerText.split("").map(() => letters[Math.floor(Math.random() * 26)]).join("");
+                
+                iterations++;
+                
+                // Stop animation
+                if (iterations > 20) { 
+                    clearInterval(interval);
+                    
+                    // Reveal Real Keys
+                    userDisp.innerText = finalUser;
+                    passDisp.innerText = finalPass;
+                    
+                    // Styling
+                    userDisp.classList.add('revealed');
+                    passDisp.classList.add('revealed');
+                    
+                    btn.innerText = "KEYS GENERATED";
+                    btn.classList.add('active');
+                }
+            }, 50); // Speed of scramble
+        }
+
+        // --- 4. COPY FUNCTIONALITY ---
+        function copyText(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            if(text === "******") return; // Don't copy stars
+
+            navigator.clipboard.writeText(text).then(() => {
+                showToast();
+            });
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.style.transform = "translateX(-50%) translateY(0)";
+            setTimeout(() => {
+                toast.style.transform = "translateX(-50%) translateY(100px)";
+            }, 2000);
+        }
+
+        // --- 5. BACKGROUND PARTICLES ---
+        const body = document.querySelector('body');
+        function createParticles() {
+            for(let i=0; i<15; i++){
+                let p = document.createElement('div');
+                p.classList.add('particle');
+                p.style.left = Math.random() * 100 + 'vw';
+                p.style.width = Math.random() * 8 + 4 + 'px';
+                p.style.height = p.style.width;
+                p.style.animationDuration = Math.random() * 5 + 5 + 's';
+                p.style.animationDelay = Math.random() * 5 + 's';
+                body.appendChild(p);
+            }
+        }
+        createParticles();
+
+    </script>
+</body>
+</html>
